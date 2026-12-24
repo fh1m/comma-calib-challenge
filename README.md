@@ -2,7 +2,7 @@
 
 # Which way is forwards?
 
-> The challenge, the videos and everything below the line are [comma.ai's](https://github.com/commaai/calib_challenge). `still_point.py` and `answers/` are mine.
+> The challenge, the videos and everything below the line are [comma.ai's](https://github.com/commaai/calib_challenge). This fork adds `still_point.py` and `answers/`.
 
 Stick a phone to a windscreen and it'll be crooked by a degree or two. comma.ai's puzzle: from the video alone, say which way the car is *really* going, in every frame.
 
