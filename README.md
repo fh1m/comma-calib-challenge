@@ -1,3 +1,43 @@
+![Five clouds of blue dots. In each, a green dot sits inside or beside a white ring](votes.png)
+
+# Which way is forwards?
+
+> The challenge, the videos and everything below the line are [comma.ai's](https://github.com/commaai/calib_challenge). `still_point.py` and `answers/` are mine.
+
+Stick a phone to a windscreen and it'll be crooked by a degree or two. comma.ai's puzzle: from the video alone, say which way the car is *really* going, in every frame.
+
+I forked this in 2023 and wrote nothing. In December 2026 I finished it.
+
+**Error on the five marked videos: 7.32 %**, by comma's own script. Guessing "straight ahead" scores 100. The prize was for getting under 25 on the hidden five, and it was claimed long ago.
+
+You can [watch it vote](https://fh1m.me/work/comma-calib/) in your browser.
+
+## How
+
+Look out of the front of a moving car. Everything flies outwards from one spot, and that spot is where you're going.
+
+1. Follow a few hundred corners from one frame to the next. Follow them back again, and drop any that don't come home.
+2. Let them vote on which way the camera moved. Drop the ones that disagree with nearly everybody. That's the lorry.
+3. The phone's glued on, so take the middle of all the votes in the video.
+4. Lean that a quarter of the way towards the last few seconds, in case the car's turning.
+
+There's no training.
+
+```bash
+pip install numpy opencv-python
+python3 still_point.py labeled/ answers/     # about ten minutes
+python3 eval.py answers/
+```
+
+## Being honest
+
+- **The first score was 174 %.** Every number was the right size and half of them were upside down. comma counts pitch upwards and I'd counted down. It's one minus sign in [their code](https://github.com/commaai/openpilot/blob/master/openpilot/common/transformations/camera.py). Nothing else changed.
+- **One video's poor.** Video by video: 0.17, 0.12, 6.18, **38.84**, 1.26. The fourth is a drive round corners. When the car turns, the way it's going swings by up to ten degrees, and mine barely follows.
+- **The lean isn't the best one.** Trusting the last few seconds completely would score 6.58. Turning that knob until the mark goes up would be learning these five videos, so it's been left alone.
+- **It hasn't been sent in**, so there's no score on the hidden five.
+
+---
+
 Welcome to the comma.ai Calibration Challenge!
 ======
 
